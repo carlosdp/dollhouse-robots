@@ -11,6 +11,12 @@ This repository exposes these Dollhouse G1 variants:
 | `g1_body25_head2` | 25 | 2 | 27 |
 | `dollhouse_g1_27dof_with_camera_mount` | 25 | 0 | 25 |
 
+`g1_body25_head2` shows the perforated mask head v1, without its neck connector,
+on `head_tilt_link`, so it follows pan and tilt. It sits 40 mm behind the camera
+mount's nominal registration, which puts the tilt axis about a third of the way
+back on the head's base. It is visual only: it has no mass, and head contact still
+uses the torso's `head_collision` capsule.
+
 All variants use the same passive joint defaults: armature `0.01`, damping
 `0.05`, and friction loss `0.2`. The MJCF files contain no floor, gravity,
 timestep, or integrator settings; those belong to the consuming simulation.

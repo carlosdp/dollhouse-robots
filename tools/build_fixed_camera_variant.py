@@ -32,8 +32,9 @@ def build(hardware: Path) -> None:
   root = ET.parse(PACKAGE / "g1_body25_head2.xml", parser=parser).getroot()
   root.set("model", ROBOT_ID)
   asset = root.find("asset")
-  for name in ("head_pan_secure", "head_tilt_holder"):
+  for name in ("head_pan_secure", "head_tilt_holder", "mask_head"):
     asset.remove(asset.find(f"mesh[@name='{name}']"))
+  asset.remove(asset.find("material[@name='mask_head']"))
   for name, file in (("dual_camera_mount", "dual-camera-neck-mount.stl"),
                      ("camera_cover", "camera-cover.stl")):
     ET.SubElement(asset, "mesh", name=name, file=file, scale="0.001 0.001 0.001")
